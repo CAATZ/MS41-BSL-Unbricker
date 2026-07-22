@@ -93,6 +93,17 @@ erase individually (no 64 KB group erase), matching the 28F200's region names.
 
 ## Hardware setup
 
+### Bench power (ECU harness connector)
+
+Power the DME through its main harness connector before working the PCB test points:
+
+- **+12 V** on connector **pins 26, 49, and 60** (the ECU's main/battery feeds).
+- **GND** on connector **pin 28**.
+- **Pin 88 (K-Line) is not needed** — this tool taps ASC0 directly on the PCB, so the
+  external K-Line diagnostic pin stays disconnected.
+
+### Signal taps (PCB test points)
+
 The connections below are made at the DME PCB test points shown here. Each wire is
 marked on the photo with a colored arrow keyed to the legend in the lower-left corner
 (**/NMI**, **ALE**, **/RSTIN**, **TX**, **RX**, **DTR**, **+5V**, **GND**, **K-Line**).
