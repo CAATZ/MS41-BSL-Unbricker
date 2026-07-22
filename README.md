@@ -93,18 +93,26 @@ erase individually (no 64 KB group erase), matching the 28F200's region names.
 
 ## Hardware setup
 
-The connections below are made at the DME PCB test points shown here (The image was upscaled using AI, so the text on the ICs got obliterated, I apologize for that):
+The connections below are made at the DME PCB test points shown here. Each wire is
+marked on the photo with a colored arrow keyed to the legend in the lower-left corner
+(**/NMI**, **ALE**, **/RSTIN**, **TX**, **RX**, **DTR**, **+5V**, **GND**, **K-Line**).
+(The image was upscaled using AI, so the text on the ICs got obliterated, I apologize
+for that):
 
-![MS41 DME PCB — test points for the serial tap, BSL-entry straps, reset, and 12V](images/PCB_TP.PNG)
+![MS41 DME PCB — color-keyed test points for the serial tap (TX/RX), BSL-entry straps (ALE/NMI), reset (RSTIN/DTR), K-Line, +5V, and GND](images/PCB_TP.PNG)
 
-1. **Serial:** a direct TTL tap on ASC0 — **TxD0 (P3.10)** and **RxD0 (P3.11)** — to a
-   3.3 V/5 V USB-serial adapter (FT232). Full-duplex direct tap is the only mode.
-2. Connect GND from the adapter to DME GND.   
-3. **Force BSL at reset:** **ALE (pin 25) HIGH through a 2.2K resistor to +5V** and
-   **Connect ALE (pin 25) and NMI# (pin 29) together**.
-4. Wire RSTIN# to the adapter's DTR and let the tool pulse it with `--reset-line dtr` (active-low;
-   add `--reset-invert` if a transistor inverts the line).
-5. Bridge K-Line input to 5V. This will trigger current protection and release RX line for FULL-Duplex.
+1. **Serial:** a direct TTL tap on ASC0 — **TxD0 (P3.10, green `TX` arrow)** and
+   **RxD0 (P3.11, yellow `RX` arrow)** — to a 3.3 V/5 V USB-serial adapter (FT232).
+   Full-duplex direct tap is the only mode.
+2. Connect GND from the adapter to DME GND (black `GND` arrow).
+3. **Force BSL at reset:** **ALE (pin 25, dark-blue `ALE` arrow) HIGH through a 2.2K
+   resistor to +5V (red `+5V` arrow)** and **connect ALE (pin 25) and NMI# (pin 29,
+   purple `/NMI` arrow) together**.
+4. Wire RSTIN# (orange `/RSTIN` arrow) to the adapter's DTR (orange `DTR` arrow) and let
+   the tool pulse it with `--reset-line dtr` (active-low; add `--reset-invert` if a
+   transistor inverts the line).
+5. Bridge K-Line input (cyan `K-Line` arrow) to 5V. This will trigger current protection
+   and release RX line for FULL-Duplex.
 6. **Programming voltage (28F200 only):** **12 V on the 28F200 VPP pin** is required for any
    erase/program. On this ECU VPP and RP# share a net, so that one 12 V supply also unlocks
    the HW-locked boot block (`program-mid`). The **29F200/29F400 is single-supply** — it makes
