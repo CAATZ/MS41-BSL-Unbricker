@@ -107,8 +107,7 @@ Power the DME through its main harness connector before working the PCB test poi
 The connections below are made at the DME PCB test points shown here. Each wire is
 marked on the photo with a colored arrow keyed to the legend in the lower-left corner
 (**/NMI**, **ALE**, **/RSTIN**, **TX**, **RX**, **DTR**, **+5V**, **GND**, **K-Line**).
-(The image was upscaled using AI, so the text on the ICs got obliterated, I apologize
-for that):
+Some IC markings are illegible in the enlarged photo. Use the colored arrows to identify the test points.
 
 ![MS41 DME PCB — color-keyed test points for the serial tap (TX/RX), BSL-entry straps (ALE/NMI), reset (RSTIN/DTR), K-Line, +5V, and GND](images/PCB_TP.PNG)
 
